@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Dijital odam — projelerim, tarzım, yaşadığım ve hayalimdeki şehirler. İnternet Programlama final ödevi.">
+    <meta name="description" content="Muhammed Rıdvan Nahya — Bilgisayar Mühendisliği öğrencisi. Kuantum optimizasyonu, yapay zekâ ve siber güvenlik projelerim; dijital odamda.">
     <meta name="theme-color" content="#14101a">
-    <title>Dijital Odam · İnternet Programlama</title>
+    <title>Muhammed Rıdvan Nahya · Dijital Odam</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,9 +31,43 @@
             <div class="tooltip"><span class="tip-line">🕶️ Tarzım</span></div>
         </div>
 
-        <div class="hotspot clickable" id="bookshelf" style="top: 25%; left: 65%; width: 10%; height: 45%;"
+        <div class="hotspot clickable" id="bookshelf" style="top: 40%; left: 65%; width: 10%; height: 30%;"
              role="button" tabindex="0" aria-label="Okuduğum kitaplar" onclick="openBookshelfModal()">
             <div class="tooltip"><span class="tip-line">📚 Kütüphanem</span></div>
+        </div>
+
+        <div class="hotspot clickable" id="trophy" style="top: 27%; left: 64.5%; width: 10.5%; height: 12%;"
+             role="button" tabindex="0" aria-label="Gurur köşemi aç" onclick="openGururModal()">
+            <div class="tooltip"><span class="tip-line">🏆 Gurur Köşem</span></div>
+        </div>
+
+        <!-- Hobiler: odaya yerleştirilen küçük objeler -->
+        <div class="hotspot prop" id="moto-poster" style="top: 17%; left: 12.5%; width: 8.5%; height: 23%;"
+             role="button" tabindex="0" aria-label="Motosiklet posteri">
+            <div class="poster" aria-hidden="true">
+                <span class="poster-top">OPEN ROAD</span>
+                <span class="poster-emoji">🏍️</span>
+                <span class="poster-bottom">EHLİYET ✓ · MOTOR ✗</span>
+            </div>
+            <div class="tooltip"><span class="tip-line"><em>Motor ehliyetim var,</em> motorum henüz yok.</span><br><span class="tip-line">Şimdilik garajım bu poster.</span></div>
+        </div>
+
+        <div class="hotspot prop" id="gamepad" style="top: 62.6%; left: 27.6%; width: 2.6%; height: 4%;"
+             role="button" tabindex="0" aria-label="Oyun kolu">
+            <span class="prop-emoji" aria-hidden="true">🎮</span>
+            <div class="tooltip"><h3>Mola Zamanı</h3><ul><li>EA SPORTS FC 26</li><li>Valorant · Counter-Strike 2</li><li>Forza Horizon 5</li><li>Microsoft Flight Simulator</li></ul><span class="tip-line" style="display:block;margin-top:6px"><em>"Tek maç"</em> deyip başlarım, üç saat sürer.</span></div>
+        </div>
+
+        <div class="hotspot prop" id="football" style="top: 88%; left: 48.5%; width: 3.2%; height: 6%;"
+             role="button" tabindex="0" aria-label="Futbol topu">
+            <span class="prop-emoji big" aria-hidden="true">⚽</span>
+            <div class="tooltip"><span class="tip-line"><em>Galatasaray</em> 💛❤️</span><br><span class="tip-line">Halı sahada amatör ama iddialı,</span><br><span class="tip-line">maç günü kodlar bekleyebilir.</span></div>
+        </div>
+
+        <div class="hotspot prop" id="volleyball" style="top: 76.5%; left: 87%; width: 3.2%; height: 6%;"
+             role="button" tabindex="0" aria-label="Voleybol topu">
+            <span class="prop-emoji big" aria-hidden="true">🏐</span>
+            <div class="tooltip"><span class="tip-line">Filenin önünde amatör,</span><br><span class="tip-line">tribünde <em>profesyonel</em> izleyici.</span></div>
         </div>
 
         <div class="hotspot clickable" id="bed" style="top: 70%; left: 58%; width: 25%; height: 25%;"
@@ -81,12 +115,20 @@
             <p>Hedefim. Yeni projeler ve daha büyük adımlar için rotam.</p>
         </div>
 
+        <div class="city-slide" id="slide-ankara" style="display: none;">
+            <span class="slide-eyebrow">Kasım 2026</span>
+            <h2 class="city-title">Ankara</h2>
+            <img src="img/ankara-anitkabir.jpeg" alt="Anıtkabir önünde" class="city-image-large">
+            <p>Ödül törenine giderken önce Ata'mın huzuruna uğradım.</p>
+        </div>
+
         <button class="slider-arrow prev" aria-label="Önceki" onclick="changeSlide(-1)">&#10094;</button>
         <button class="slider-arrow next" aria-label="Sonraki" onclick="changeSlide(1)">&#10095;</button>
 
         <div class="slider-dots" id="window-dots">
             <span class="dot" onclick="goToSlide(0)"></span>
             <span class="dot" onclick="goToSlide(1)"></span>
+            <span class="dot" onclick="goToSlide(2)"></span>
         </div>
     </div>
 </div>
@@ -98,7 +140,7 @@
         <h2 class="city-title">Kendimce Bir Tarzım Var 🕶️</h2>
 
         <img id="wardrobe-img" src="img/1.jpeg" alt="Tarzımdan bir kare" class="city-image-large">
-        <span class="wardrobe-counter"><span id="wardrobe-current">1</span> / 9</span>
+        <span class="wardrobe-counter"><span id="wardrobe-current">1</span> / <span id="wardrobe-total">6</span></span>
 
         <button class="slider-arrow prev" aria-label="Önceki" onclick="changeWardrobeSlide(-1)">&#10094;</button>
         <button class="slider-arrow next" aria-label="Sonraki" onclick="changeWardrobeSlide(1)">&#10095;</button>
@@ -144,6 +186,22 @@
     </div>
 </div>
 
+<div id="gurur-modal" class="modal" role="dialog" aria-modal="true" aria-label="Gurur köşem">
+    <div class="modal-content slider-container">
+        <span class="close" role="button" tabindex="0" aria-label="Kapat" onclick="closeGururModal()">&times;</span>
+        <span class="slide-eyebrow">Gurur Köşem</span>
+        <h2 class="city-title">SSB Kuantum Algoritma Yarışması 🏆</h2>
+        <p class="gurur-sub">Bankacılık kategorisi birinciliği · Quad-State Collapse · Ankara, Kasım 2026</p>
+
+        <img id="gurur-img" src="img/odul-kupa.jpeg" alt="SSB Kuantum Algoritma Yarışması ödül töreni" class="city-image-large">
+        <p id="gurur-caption" class="gurur-caption">Ödül töreni</p>
+        <span class="wardrobe-counter"><span id="gurur-current">1</span> / 3</span>
+
+        <button class="slider-arrow prev" aria-label="Önceki" onclick="changeGururSlide(-1)">&#10094;</button>
+        <button class="slider-arrow next" aria-label="Sonraki" onclick="changeGururSlide(1)">&#10095;</button>
+    </div>
+</div>
+
 <div id="music-modal" class="modal" role="dialog" aria-modal="true" aria-label="Günün Şarkısı">
     <div class="modal-content" style="max-width: 440px; text-align: center;">
         <span class="close" role="button" tabindex="0" aria-label="Kapat" onclick="closeMusicModal()">×</span>
@@ -156,7 +214,7 @@
 </div>
 
 <div id="dream-overlay" class="dream-overlay" onclick="wakeUp()">
-    <img src="img/ruyam.jpeg" alt="Rüyam" class="dream-image">
+    <video id="dream-video" class="dream-image" src="img/ruya.mp4" muted playsinline preload="metadata" aria-label="Rüyam: afet anında insanları kurtaran bir sistem"></video>
     <div class="dream-content">
         <p class="dream-text" id="dream-text">Zzz... Gözler kapanıyor...</p>
         <p class="wake-up-text">Uyanmak için ekrana tıkla</p>
@@ -168,23 +226,36 @@
     <div class="pc-wrapper">
         <img src="img/bilgisayar.png" alt="Masaüstü ekranı" class="pc-bg-img">
 
-        <div class="pc-hotspot" style="top: 38%; left: 15.5%; width: 31%; height: 6%;">
-            <div class="tooltip"><span class="tip-line">🎮 Oyun oynamayı çok severim</span></div>
-        </div>
-
-        <div class="pc-hotspot clickable desktop-icon" style="top: 45.5%; left: 15%; width: 6.5%; height: 6.5%;"
-             role="button" tabindex="0" aria-label="Projelerim" onclick="showSection('projects')">
-             <div class="tooltip"><span class="tip-line">Projelerim</span></div>
-        </div>
-
-        <div class="pc-hotspot clickable desktop-icon" style="top: 53.5%; left: 15%; width: 6.5%; height: 6.5%;"
-             role="button" tabindex="0" aria-label="Bildiğim teknolojiler" onclick="showSection('skills')">
-             <div class="tooltip"><span class="tip-line">Bildiğim Teknolojiler</span></div>
-        </div>
-
-        <div class="pc-hotspot clickable desktop-icon" style="top: 51.5%; left: 51.5%; width: 6.5%; height: 6.5%;"
-             role="button" tabindex="0" aria-label="Oyunu başlat" onclick="startGame()">
-             <div class="tooltip"><span class="tip-line">Hadi Oynayalım</span></div>
+        <div class="pc-desktop" role="group" aria-label="Masaüstü">
+            <button type="button" class="desk-icon" onclick="showSection('projects')"><img src="img/ikonlar/klasor.svg" alt=""><span class="desk-label">Projelerim</span></button>
+            <button type="button" class="desk-icon" onclick="showSection('competitions')"><img src="img/ikonlar/klasor.svg" alt=""><span class="desk-label">Yarışmalar</span></button>
+            <button type="button" class="desk-icon" onclick="showSection('research')"><img src="img/ikonlar/klasor.svg" alt=""><span class="desk-label">Araştırma</span></button>
+            <button type="button" class="desk-icon" onclick="showSection('skills')"><img src="img/ikonlar/klasor.svg" alt=""><span class="desk-label">Yetenekler</span></button>
+            <button type="button" class="desk-icon" onclick="showSection('cv')"><img src="img/ikonlar/pdf.svg" alt=""><span class="desk-label">CV.pdf</span></button>
+            <button type="button" class="desk-icon" onclick="startGame()"><img src="img/ikonlar/oyun.svg" alt=""><span class="desk-label">Blok Kırıcı</span></button>
+            <button type="button" class="desk-icon app" onclick="showSection('skills')"><img src="img/ikonlar/python.svg" alt=""><span class="desk-label">Python</span><span class="tooltip"><span class="tip-line">Tüm projelerimin ana dili</span></span></button>
+            <button type="button" class="desk-icon app" onclick="showSection('skills')"><img src="img/ikonlar/qiskit.svg" alt=""><span class="desk-label">Qiskit</span><span class="tooltip"><span class="tip-line">Q-CORE: QAOA devreleri</span></span></button>
+            <button type="button" class="desk-icon app" onclick="showSection('skills')"><img src="img/ikonlar/atom.svg" alt=""><span class="desk-label">IBM Quantum</span><span class="tooltip"><span class="tip-line">ibm_phoenix üzerinde donanım koşuları</span></span></button>
+            <button type="button" class="desk-icon app" onclick="showSection('skills')"><img src="img/ikonlar/gurobi.svg" alt=""><span class="desk-label">Gurobi</span><span class="tooltip"><span class="tip-line">Q-CORE: optimallik doğrulaması</span></span></button>
+            <button type="button" class="desk-icon app" onclick="showSection('skills')"><img src="img/ikonlar/pandas.svg" alt=""><span class="desk-label">pandas</span><span class="tooltip"><span class="tip-line">Makale: 1,3 milyon kayıtlık veri hazırlığı</span></span></button>
+            <button type="button" class="desk-icon app" onclick="showSection('skills')"><img src="img/ikonlar/scikitlearn.svg" alt=""><span class="desk-label">scikit-learn</span><span class="tooltip"><span class="tip-line">Makale: model eğitimi ve değerlendirme</span></span></button>
+            <button type="button" class="desk-icon app" onclick="showSection('skills')"><img src="img/ikonlar/tensorflow.svg" alt=""><span class="desk-label">TensorFlow</span><span class="tooltip"><span class="tip-line">Yapay zekâ çalışmaları</span></span></button>
+            <button type="button" class="desk-icon app" onclick="showSection('skills')"><img src="img/ikonlar/optuna.svg" alt=""><span class="desk-label">Optuna</span><span class="tooltip"><span class="tip-line">Makale: hiperparametre araması</span></span></button>
+            <button type="button" class="desk-icon app" onclick="showSection('skills')"><img src="img/ikonlar/dotnet.svg" alt=""><span class="desk-label">C# / .NET</span><span class="tooltip"><span class="tip-line">Masaüstü uygulama geliştirme</span></span></button>
+            <button type="button" class="desk-icon app" onclick="showSection('skills')"><img src="img/ikonlar/git.svg" alt=""><span class="desk-label">Git</span><span class="tooltip"><span class="tip-line">Sürüm kontrolü</span></span></button>
+            <button type="button" class="desk-icon app" onclick="showSection('skills')"><img src="img/ikonlar/github.svg" alt=""><span class="desk-label">GitHub</span><span class="tooltip"><span class="tip-line">Kodlarım ve bu site</span></span></button>
+            <button type="button" class="desk-icon app" onclick="showSection('skills')"><img src="img/ikonlar/latex.svg" alt=""><span class="desk-label">LaTeX</span><span class="tooltip"><span class="tip-line">Makale dizgisi</span></span></button>
+            <button type="button" class="desk-icon app" onclick="showSection('skills')"><img src="img/ikonlar/kalilinux.svg" alt=""><span class="desk-label">Kali Linux</span><span class="tooltip"><span class="tip-line">Siber güvenlik pratikleri</span></span></button>
+            <button type="button" class="desk-icon app" onclick="showSection('skills')"><img src="img/ikonlar/cisco.svg" alt=""><span class="desk-label">Packet Tracer</span><span class="tooltip"><span class="tip-line">Ağ topolojileri ve CLI yapılandırma</span></span></button>
+            <button type="button" class="desk-icon app" onclick="showSection('skills')"><img src="img/ikonlar/qt.svg" alt=""><span class="desk-label">PyQt5</span><span class="tooltip"><span class="tip-line">Şirket Yönetim Sistemi arayüzü</span></span></button>
+            <button type="button" class="desk-icon app" onclick="showSection('skills')"><img src="img/ikonlar/arduino.svg" alt=""><span class="desk-label">Arduino</span><span class="tooltip"><span class="tip-line">Robotik kol ve RC araç</span></span></button>
+            <button type="button" class="desk-icon app" onclick="showSection('skills')"><img src="img/ikonlar/sqlite.svg" alt=""><span class="desk-label">SQLite</span><span class="tooltip"><span class="tip-line">Şirket Yönetim Sistemi veritabanı</span></span></button>
+            <div class="desk-widget" aria-hidden="true">
+                <span class="dw-eyebrow">Bilgisayar Mühendisliği · BAÜN</span>
+                <span class="dw-name">Muhammed Rıdvan Nahya</span>
+                <span class="dw-tags">Kuantum Optimizasyonu · Yapay Zekâ · Siber Güvenlik</span>
+                <span class="dw-badge">SSB Kuantum Algoritma Yarışması · Bankacılık 1.'si</span>
+            </div>
         </div>
 
         <div id="pc-window" class="pc-inner-window" style="display:none;">
@@ -198,23 +269,57 @@
             </div>
 
             <div class="window-body">
-                <div id="skills" class="pc-content" style="display:none;">
-                    <h3>Bildiğim Programlar &amp; Diller</h3>
-                    <ul>
-                        <li>Java, Python, C#, PyQt5</li>
-                        <li>Siber Güvenlik, Kali Linux, Ağ İletişimi</li>
-                        <li>HTML, CSS, JavaScript, SQLite</li>
-                    </ul>
-                </div>
-
                 <div id="projects" class="pc-content" style="display:none;">
                     <h3>Projelerim</h3>
                     <ul>
-                        <li><strong>TULPAR:</strong> Yapay Zeka Destekli Afet Yönetim Simülasyonu</li>
-                        <li><strong>EBHack Hackathon:</strong> Hackathon 3.lüğü getiren ekip projesi</li>
-                        <li><strong>Market Kasa Uygulaması:</strong> Python ve SQLite entegrasyonlu arayüz</li>
-                        <li><strong>Donanım:</strong> 74xx serisi mantık kapılarıyla Dijital Saat</li>
+                        <li><strong>Q-CORE:</strong> Bankamatik nakit lojistiği için IBM kuantum işlemcisinde çalışan hibrit kuantum-klasik rota optimizasyonu (SSB Kuantum, Bankacılık 1.'si)</li>
+                        <li><strong>ARP Spoofing Tespiti:</strong> IoT ağlarında makine öğrenmesi ve açıklanabilir yapay zekâ ile saldırı tespiti (dergi makalesi, ilk yazar)</li>
+                        <li><strong>TULPAR:</strong> Deprem sonrası hasarlı yolları, güvenli rotaları ve drone ile ikmali tek haritada yöneten afet lojistiği platformu (EBHACK26 3.'lüğü)</li>
+                        <li><strong>Şirket Yönetim Sistemi:</strong> PyQt5 ve SQLite ile rol tabanlı yetki, görev takibi, otomatik bordro ve Excel/PDF raporlama</li>
+                        <li><strong>Mod-24 Dijital Saat:</strong> 74xx TTL entegreler ve NE555 ile breadboard üzerinde kurulan 24 saatlik devre</li>
+                        <li><strong>Robotik Kol ve RC Araç:</strong> Fusion 360 ile tasarlanıp 3D yazıcıda üretilen, Arduino ile kontrol edilen sistemler</li>
                     </ul>
+                </div>
+
+                <div id="competitions" class="pc-content" style="display:none;">
+                    <h3>Yarışmalar</h3>
+                    <ul>
+                        <li><strong>SSB Kuantum Algoritma Yarışması (2026):</strong> Bankacılık kategorisi birinciliği · 260 takım arasından 16 finalistten biri · Quad-State Collapse takımında kuantum modelleme sorumlusu</li>
+                        <li><strong>EBHACK26 Hackathonu (2026):</strong> TULPAR afet lojistiği platformuyla üçüncülük · Vertex takımı</li>
+                    </ul>
+                </div>
+
+                <div id="research" class="pc-content" style="display:none;">
+                    <h3>Araştırma</h3>
+                    <p class="pc-paper">Machine Learning-Based ARP Spoofing Detection in IoT Networks: Model Evaluation and Explainability Using CICIoT2023</p>
+                    <ul>
+                        <li>İlk yazar · SAUCIS'e gönderim aşamasında</li>
+                        <li>1,3 milyon kayıtta veri sızıntısını önleyen şeffaf bir değerlendirme protokolü</li>
+                        <li>Dört ağaç modelinin eşit bütçeli karşılaştırması ve SHAP–LIME açıklama tutarlılığı</li>
+                    </ul>
+                </div>
+
+                <div id="skills" class="pc-content" style="display:none;">
+                    <h3>Yetenekler</h3>
+                    <ul>
+                        <li><strong>Kuantum:</strong> Qiskit, IBM Quantum, QAOA, QUBO/Ising modelleme, Gurobi, OR-Tools</li>
+                        <li><strong>Programlama:</strong> Python, C# (orta-ileri); C/C++, Java (temel); SQL</li>
+                        <li><strong>Yapay Zekâ ve Veri:</strong> pandas, scikit-learn, XGBoost, LightGBM, Optuna, TensorFlow, SHAP, LIME</li>
+                        <li><strong>Web ve Masaüstü:</strong> HTML, CSS, JavaScript, React, Next.js, PyQt5, SQLite</li>
+                        <li><strong>Ağ ve Güvenlik:</strong> Linux (Ubuntu, Kali), Cisco Packet Tracer, TryHackMe</li>
+                        <li><strong>Donanım:</strong> Arduino, 74xx TTL, Proteus, Tinkercad, Fusion 360</li>
+                        <li><strong>Araçlar:</strong> Git, GitHub, LaTeX, MATLAB</li>
+                    </ul>
+                </div>
+
+                <div id="cv" class="pc-content" style="display:none;">
+                    <h3>CV</h3>
+                    <p class="pc-cv-text">Güncel özgeçmişimi PDF olarak görüntüleyebilirsin.</p>
+                    <div class="pc-links">
+                        <a class="pc-link-btn" href="cv/Muhammed_Ridvan_Nahya_CV.pdf" target="_blank" rel="noopener">CV'yi aç (PDF)</a>
+                        <a class="pc-link-btn ghost" href="https://www.linkedin.com/in/muhammed-ridvan-nahya/" target="_blank" rel="noopener">LinkedIn</a>
+                        <a class="pc-link-btn ghost" href="https://github.com/mridvannahya" target="_blank" rel="noopener">GitHub</a>
+                    </div>
                 </div>
 
                 <div id="game-container" class="pc-content" style="display:none;">

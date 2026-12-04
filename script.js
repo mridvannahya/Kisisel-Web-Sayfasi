@@ -15,7 +15,7 @@ function closeModal(id) {
    PENCERE (ŞEHİRLER) MANTIĞI
 ================================= */
 let currentSlideIndex = 0;
-const slides = ["slide-sanliurfa", "slide-istanbul"];
+const slides = ["slide-sanliurfa", "slide-istanbul", "slide-ankara"];
 
 function openWindowModal() {
     openModal('window-modal');
@@ -43,7 +43,8 @@ function showSlide(index) {
    GİYSİ DOLABI (TARZIM) MANTIĞI
 ================================= */
 let currentWardrobeIndex = 1;
-const totalWardrobeImages = 9; 
+const wardrobeImages = ["1.jpeg", "5.jpeg", "6.jpeg", "7.jpeg", "tarz-istanbul-1.jpeg", "tarz-istanbul-2.jpeg"];
+const totalWardrobeImages = wardrobeImages.length;
 
 function openWardrobeModal() {
     openModal('wardrobe-modal');
@@ -59,7 +60,7 @@ function changeWardrobeSlide(direction) {
     updateWardrobeImage();
 }
 function updateWardrobeImage() {
-    document.getElementById('wardrobe-img').src = `img/${currentWardrobeIndex}.jpeg`;
+    document.getElementById('wardrobe-img').src = `img/${wardrobeImages[currentWardrobeIndex - 1]}`;
     const counter = document.getElementById('wardrobe-current');
     if (counter) counter.textContent = currentWardrobeIndex;
 }
@@ -72,6 +73,25 @@ function openBookshelfModal() {
 }
 function closeBookshelfModal() {
     closeModal('bookshelf-modal');
+}
+
+/* ===============================
+   GURUR KÖŞESİ (ÖDÜL FOTOĞRAFLARI)
+================================= */
+const gururSlides = [
+    { src: "odul-kupa.jpeg",  caption: "Ödül töreni, SSB Kuantum Algoritma Yarışması" },
+    { src: "odul-takim.jpeg", caption: "Quad-State Collapse takımı sahnede" },
+    { src: "odul-cek.jpeg",   caption: "Bankacılık kategorisi birincilik ödülü" }
+];
+let gururIndex = 0;
+function openGururModal() { openModal('gurur-modal'); gururIndex = 0; showGurur(); }
+function closeGururModal() { closeModal('gurur-modal'); }
+function changeGururSlide(d) { gururIndex = (gururIndex + d + gururSlides.length) % gururSlides.length; showGurur(); }
+function showGurur() {
+    const s = gururSlides[gururIndex];
+    document.getElementById('gurur-img').src = `img/${s.src}`;
+    document.getElementById('gurur-caption').textContent = s.caption;
+    document.getElementById('gurur-current').textContent = gururIndex + 1;
 }
 
 /* ===============================
@@ -110,6 +130,7 @@ function drinkCoffee() {
    RÜYA EKRANI (GECE MODU)
 ================================= */
 let dreamTimeout;
+let dreamPlayTimeout;
 
 function startDream() {
     const overlay = document.getElementById('dream-overlay');
@@ -121,12 +142,21 @@ function startDream() {
     dreamTimeout = setTimeout(() => {
         dreamText.classList.add('hide-text');
     }, 2500);
+
+    const video = document.getElementById('dream-video');
+    if (video) {
+        video.currentTime = 0;
+        dreamPlayTimeout = setTimeout(() => { video.play().catch(() => {}); }, 2500);
+    }
 }
 
 function wakeUp() {
     const overlay = document.getElementById('dream-overlay');
     overlay.classList.remove('active');
     if(dreamTimeout) clearTimeout(dreamTimeout);
+    if(dreamPlayTimeout) clearTimeout(dreamPlayTimeout);
+    const video = document.getElementById('dream-video');
+    if (video) video.pause();
 }
 
 /* ===============================
@@ -369,7 +399,7 @@ document.addEventListener('DOMContentLoaded', () => {
         (open === 'pc-modal') ? closePC() : closeModal(open);
     });
 
-    ['window-modal', 'wardrobe-modal', 'bookshelf-modal', 'music-modal'].forEach(id => {
+    ['window-modal', 'wardrobe-modal', 'bookshelf-modal', 'music-modal', 'gurur-modal'].forEach(id => {
         const modal = document.getElementById(id);
         if (modal) {
             modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(id); });
