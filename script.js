@@ -43,11 +43,21 @@ function showSlide(index) {
    GİYSİ DOLABI (TARZIM) MANTIĞI
 ================================= */
 let currentWardrobeIndex = 1;
-const wardrobeImages = ["tarz-istanbul-1.jpeg", "tarz-istanbul-2.jpeg", "5.jpeg", "6.jpeg", "7.jpeg", "ankara-anitkabir.jpeg"];
+const wardrobeImages = [
+    "tarz-istanbul-1.jpeg", "tarz-istanbul-2.jpeg", "5.jpeg", "6.jpeg", "7.jpeg",
+    "ankara-anitkabir.jpeg", "odul-kupa.jpeg", "odul-takim.jpeg", "odul-cek.jpeg"
+];
 const totalWardrobeImages = wardrobeImages.length;
+let wardrobePreloaded = false;
 
+function preloadWardrobe() {
+    if (wardrobePreloaded) return;
+    wardrobePreloaded = true;
+    wardrobeImages.forEach(name => { const i = new Image(); i.src = `img/${name}`; });
+}
 function openWardrobeModal() {
     openModal('wardrobe-modal');
+    preloadWardrobe();
     currentWardrobeIndex = 1;
     updateWardrobeImage();
 }
@@ -60,9 +70,15 @@ function changeWardrobeSlide(direction) {
     updateWardrobeImage();
 }
 function updateWardrobeImage() {
-    document.getElementById('wardrobe-img').src = `img/${wardrobeImages[currentWardrobeIndex - 1]}`;
+    const img = document.getElementById('wardrobe-img');
+    img.classList.add('is-loading');
+    img.onload = () => img.classList.remove('is-loading');
+    img.src = `img/${wardrobeImages[currentWardrobeIndex - 1]}`;
+    if (img.complete) img.classList.remove('is-loading');
     const counter = document.getElementById('wardrobe-current');
     if (counter) counter.textContent = currentWardrobeIndex;
+    const total = document.getElementById('wardrobe-total');
+    if (total) total.textContent = totalWardrobeImages;
 }
 
 /* ===============================

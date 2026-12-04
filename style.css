@@ -890,3 +890,6 @@ video.dream-image { background: #000; }
 @media screen and (max-width: 768px) {
     .prop .tooltip { white-space: normal; }
 }
+
+#wardrobe-img { transition: opacity 0.2s ease; }
+#wardrobe-img.is-loading { opacity: 0.25; }
