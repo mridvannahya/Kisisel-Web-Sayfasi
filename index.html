@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -42,12 +42,10 @@
         </div>
 
         <!-- Hobiler: odaya yerleştirilen küçük objeler -->
-        <div class="hotspot prop" id="moto-poster" style="top: 17%; left: 12.5%; width: 8.5%; height: 23%;"
+        <div class="hotspot prop" id="moto-poster" style="top: 14%; left: 12.5%; width: 6.6%; height: 27%;"
              role="button" tabindex="0" aria-label="Motosiklet posteri">
             <div class="poster" aria-hidden="true">
-                <span class="poster-top">OPEN ROAD</span>
-                <span class="poster-emoji">🏍️</span>
-                <span class="poster-bottom">EHLİYET ✓ · MOTOR ✗</span>
+                <img src="img/motor-poster.jpg" alt="" class="poster-photo">
             </div>
             <div class="tooltip"><span class="tip-line"><em>Motor ehliyetim var,</em> motorum henüz yok.</span><br><span class="tip-line">Şimdilik garajım bu poster.</span></div>
         </div>
@@ -60,15 +58,10 @@
 
         <div class="hotspot prop" id="football" style="top: 88%; left: 48.5%; width: 3.2%; height: 6%;"
              role="button" tabindex="0" aria-label="Futbol topu">
-            <span class="prop-emoji big" aria-hidden="true">⚽</span>
+            <img src="img/futbol-topu.png" alt="" class="prop-ball" aria-hidden="true">
             <div class="tooltip"><span class="tip-line"><em>Galatasaray</em> 💛❤️</span><br><span class="tip-line">Halı sahada amatör ama iddialı,</span><br><span class="tip-line">maç günü kodlar bekleyebilir.</span></div>
         </div>
 
-        <div class="hotspot prop" id="volleyball" style="top: 76.5%; left: 87%; width: 3.2%; height: 6%;"
-             role="button" tabindex="0" aria-label="Voleybol topu">
-            <span class="prop-emoji big" aria-hidden="true">🏐</span>
-            <div class="tooltip"><span class="tip-line">Filenin önünde amatör,</span><br><span class="tip-line">tribünde <em>profesyonel</em> izleyici.</span></div>
-        </div>
 
         <div class="hotspot clickable" id="bed" style="top: 70%; left: 58%; width: 25%; height: 25%;"
              role="button" tabindex="0" aria-label="Yatak" onclick="startDream()">
@@ -115,12 +108,6 @@
             <p>Hedefim. Yeni projeler ve daha büyük adımlar için rotam.</p>
         </div>
 
-        <div class="city-slide" id="slide-ankara" style="display: none;">
-            <span class="slide-eyebrow">Kasım 2026</span>
-            <h2 class="city-title">Ankara</h2>
-            <img src="img/ankara-anitkabir.jpeg" alt="Anıtkabir önünde" class="city-image-large">
-            <p>Ödül törenine giderken önce Ata'mın huzuruna uğradım.</p>
-        </div>
 
         <button class="slider-arrow prev" aria-label="Önceki" onclick="changeSlide(-1)">&#10094;</button>
         <button class="slider-arrow next" aria-label="Sonraki" onclick="changeSlide(1)">&#10095;</button>
@@ -128,7 +115,6 @@
         <div class="slider-dots" id="window-dots">
             <span class="dot" onclick="goToSlide(0)"></span>
             <span class="dot" onclick="goToSlide(1)"></span>
-            <span class="dot" onclick="goToSlide(2)"></span>
         </div>
     </div>
 </div>
@@ -139,7 +125,7 @@
         <span class="slide-eyebrow">Galeri</span>
         <h2 class="city-title">Kendimce Bir Tarzım Var 🕶️</h2>
 
-        <img id="wardrobe-img" src="img/1.jpeg" alt="Tarzımdan bir kare" class="city-image-large">
+        <img id="wardrobe-img" src="img/tarz-istanbul-1.jpeg" alt="Tarzımdan bir kare" class="city-image-large">
         <span class="wardrobe-counter"><span id="wardrobe-current">1</span> / <span id="wardrobe-total">6</span></span>
 
         <button class="slider-arrow prev" aria-label="Önceki" onclick="changeWardrobeSlide(-1)">&#10094;</button>
@@ -336,6 +322,6 @@
     </div>
 </div>
 
-<script src="script.js"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>

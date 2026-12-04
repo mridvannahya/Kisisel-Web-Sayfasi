@@ -15,7 +15,7 @@ function closeModal(id) {
    PENCERE (ŞEHİRLER) MANTIĞI
 ================================= */
 let currentSlideIndex = 0;
-const slides = ["slide-sanliurfa", "slide-istanbul", "slide-ankara"];
+const slides = ["slide-sanliurfa", "slide-istanbul"];
 
 function openWindowModal() {
     openModal('window-modal');
@@ -43,7 +43,7 @@ function showSlide(index) {
    GİYSİ DOLABI (TARZIM) MANTIĞI
 ================================= */
 let currentWardrobeIndex = 1;
-const wardrobeImages = ["1.jpeg", "5.jpeg", "6.jpeg", "7.jpeg", "tarz-istanbul-1.jpeg", "tarz-istanbul-2.jpeg"];
+const wardrobeImages = ["tarz-istanbul-1.jpeg", "tarz-istanbul-2.jpeg", "5.jpeg", "6.jpeg", "7.jpeg", "ankara-anitkabir.jpeg"];
 const totalWardrobeImages = wardrobeImages.length;
 
 function openWardrobeModal() {

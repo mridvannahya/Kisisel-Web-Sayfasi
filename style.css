@@ -835,29 +835,38 @@ canvas {
     position: absolute;
     left: 0;
     top: 0;
-    width: 13cqw;
-    height: 12.9cqw;
+    width: 9.4cqw;
+    height: 14.6cqw;
     box-sizing: border-box;
-    padding: 0.9cqw 0.6cqw;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    background:
-        radial-gradient(circle at 50% 42%, rgba(245,197,66,0.35), transparent 55%),
-        linear-gradient(170deg, #22182e 0%, #3b1a24 60%, #160f1c 100%);
-    border: 0.45cqw solid #161210;
-    box-shadow: 0.6cqw 0.8cqw 1.4cqw rgba(0,0,0,0.45), inset 0 0 0 0.15cqw rgba(255,255,255,0.08);
-    color: var(--gold);
-    font-family: var(--font-display);
-    text-align: center;
+    padding: 0.55cqw;
+    background: #f1ede6;
+    border: 0.4cqw solid #141110;
+    box-shadow: 0.6cqw 0.8cqw 1.4cqw rgba(0,0,0,0.45), inset 0 0 0.4cqw rgba(0,0,0,0.18);
     transform-origin: 0 112%;
     transform: perspective(30cqw) rotateY(48deg);
     transition: filter 0.25s var(--ease);
 }
-.poster-top { font-size: 1.35cqw; font-weight: 800; letter-spacing: 0.18em; }
-.poster-emoji { font-size: 5cqw; line-height: 1; filter: drop-shadow(0 0.3cqw 0.4cqw rgba(0,0,0,0.6)); }
-.poster-bottom { font-size: 0.8cqw; font-weight: 600; letter-spacing: 0.12em; color: #f3eefb; }
+.poster-photo { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(1.2) contrast(1.05); }
+.prop-ball {
+    width: 2.9cqw;
+    height: 2.9cqw;
+    filter: sepia(0.12) brightness(0.93) drop-shadow(0 0.15cqw 0.2cqw rgba(0,0,0,0.45));
+    transition: transform 0.35s var(--ease);
+    position: relative;
+    z-index: 1;
+}
+#football::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 4%;
+    width: 2.7cqw;
+    height: 0.6cqw;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0.45), transparent 70%);
+}
+#football:hover .prop-ball,
+#football.show-tooltip .prop-ball { transform: translateY(-0.4cqw) rotate(-25deg); }
 #moto-poster:hover .poster,
 #moto-poster.show-tooltip .poster { filter: brightness(1.15); }
 
