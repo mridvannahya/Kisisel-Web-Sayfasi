@@ -439,6 +439,23 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     document.addEventListener('click', () => infoHotspots.forEach(o => o.classList.remove('show-tooltip')));
 
+    const welcome = document.getElementById('welcome');
+    if (welcome) {
+        let closed = false;
+        const onKey = (e) => { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); closeWelcome(); } };
+        function closeWelcome() {
+            if (closed) return;
+            closed = true;
+            welcome.classList.add('hide');
+            document.removeEventListener('keydown', onKey, true);
+            setTimeout(() => welcome.remove(), 450);
+        }
+        welcome.addEventListener('click', (e) => { e.stopPropagation(); closeWelcome(); });
+        document.addEventListener('keydown', onKey, true);
+        const btn = document.getElementById('welcome-btn');
+        if (btn) btn.focus({ preventScroll: true });
+    }
+
     const hint = document.getElementById('scroll-hint');
     if (hint) {
         const hide = () => { hint.style.opacity = '0'; setTimeout(() => hint.remove(), 500); };
